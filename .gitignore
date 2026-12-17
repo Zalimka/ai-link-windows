@@ -1,0 +1,13 @@
+dist/
+*.exe
+*.dat
+*.bin
+*.log
+*.json
+*.txt
+logs/
+engine/
+*.rsp
+*.zip
+*.lnk
+test-*/

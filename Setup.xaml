@@ -1,0 +1,42 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="AI Link" Width="560" SizeToContent="Height" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Background="#0B1422" Foreground="#F3F8FF" FontFamily="Segoe UI" FontSize="15">
+  <Window.Resources>
+    <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#176DA8"/><Setter Property="Foreground" Value="White"/>
+      <Setter Property="Height" Value="44"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Surface" CornerRadius="12" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="Transparent">
+          <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#75CEFF"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="White"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".55"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <StackPanel Margin="30,26,30,30">
+    <TextBlock Text="AI Link" Foreground="#73DAFF" FontSize="19" FontWeight="SemiBold"/>
+    <TextBlock Text="Подключите свой VPN" FontWeight="SemiBold" FontSize="28" Margin="0,6,0,8"/>
+    <TextBlock Foreground="#BACCE2" Text="AI Link направляет выбранные приложения через ваш VPN. Вход в ChatGPT и другие сервисы остаётся в самих приложениях."/>
+    <UniformGrid Columns="2" Margin="0,22,0,16">
+      <Button x:Name="Link" Content="Ссылка VLESS" Margin="0,0,4,0"/>
+      <Button x:Name="Local" Content="Локальный прокси" Margin="4,0,0,0"/>
+    </UniformGrid>
+    <Border Background="#14263E" CornerRadius="16" Padding="18">
+      <StackPanel>
+        <TextBlock x:Name="Guide" Margin="0,0,0,12"/>
+        <PasswordBox x:Name="Secret" MaxLength="8192" Height="40" VerticalContentAlignment="Center" Padding="10,0" Background="#0B1422" Foreground="White" BorderBrush="#789ABB" AutomationProperties.Name="Ссылка VLESS"/>
+        <Grid x:Name="Ports" Visibility="Collapsed">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <ComboBox x:Name="Kind" Height="38" SelectedIndex="0" VerticalContentAlignment="Center"><ComboBoxItem Content="HTTP"/><ComboBoxItem Content="SOCKS5"/></ComboBox>
+          <TextBlock Grid.Column="1" Text="127.0.0.1" Margin="15,0" VerticalAlignment="Center"/>
+          <TextBox Grid.Column="2" x:Name="Port" Background="#0B1422" Foreground="White" BorderBrush="#789ABB" MaxLength="5" VerticalContentAlignment="Center" Padding="10,0" Height="38" AutomationProperties.Name="Порт прокси"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <TextBlock x:Name="Status" Margin="0,18" Foreground="#BED2E9" Text="Проверка IP через ipify или Amazon. Параметры подключения шифруются для вашей учётной записи Windows."/>
+    <Button x:Name="Go" Content="Проверить и установить" FontWeight="SemiBold" IsDefault="True"/>
+  </StackPanel>
+</Window>
